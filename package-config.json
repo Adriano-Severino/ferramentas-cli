@@ -1,6 +1,6 @@
 {
   "name": "pordosol-sdk",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Por do Sol SDK - Ferramenta CLI e ambiente de desenvolvimento completo",
   "author": "Adriano Severino",
   "license": "MIT",
@@ -12,19 +12,19 @@
   "components": {
     "cli": {
       "name": "ferramentas-cli",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Ferramenta de linha de comando Por do Sol",
       "binary": "pordosol"
     },
     "compiler": {
       "name": "compilador-portugues",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Compilador da linguagem Por do Sol",
       "binary": "compilador"
     },
     "interpreter": {
       "name": "interpretador",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Interpretador de bytecode Por do Sol",
       "binary": "interpretador"
     },
@@ -65,7 +65,7 @@
   },
   "update_check": {
     "api_url": "https://api.github.com/repos/Adriano-Severino/ferramentas-cli/releases/latest",
-    "current_version": "0.1.4"
+    "current_version": "0.1.5"
   },
   "templates": {
     "console": "Template para aplicacao console",
