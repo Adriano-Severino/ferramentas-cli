@@ -172,7 +172,9 @@ fn listar_templates_disponiveis() -> Result<Vec<String>> {
             .map(|entry| entry.file_name().to_string_lossy().to_string())
             .collect::<Vec<_>>();
         templates.sort();
-        return Ok(templates);
+        if !templates.is_empty() {
+            return Ok(templates);
+        }
     }
 
     Ok(vec![
@@ -184,38 +186,38 @@ fn listar_templates_disponiveis() -> Result<Vec<String>> {
 }
 
 fn localizar_diretorio_templates() -> Option<PathBuf> {
+    let mut candidatos = Vec::new();
+
     if let Ok(path) = std::env::var("PORDOSOL_TEMPLATES_PATH") {
-        let p = PathBuf::from(path);
-        if p.is_dir() {
-            return Some(p);
-        }
+        candidatos.push(PathBuf::from(path));
     }
 
     if let Ok(home) = std::env::var("PORDOSOL_HOME") {
-        let p = PathBuf::from(home).join("templates");
-        if p.is_dir() {
-            return Some(p);
-        }
+        candidatos.push(PathBuf::from(home).join("templates"));
     }
 
     if let Ok(exe_path) = std::env::current_exe() {
         if let Some(exe_dir) = exe_path.parent() {
-            let templates = exe_dir.join("templates");
-            if templates.is_dir() {
-                return Some(templates);
-            }
+            candidatos.push(exe_dir.join("templates"));
             if let Some(parent) = exe_dir.parent() {
-                let templates = parent.join("templates");
-                if templates.is_dir() {
-                    return Some(templates);
-                }
+                candidatos.push(parent.join("templates"));
             }
         }
     }
 
-    let templates_local = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("templates");
-    if templates_local.is_dir() {
-        return Some(templates_local);
+    candidatos.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("templates"));
+
+    for p in candidatos {
+        if p.is_dir() {
+            if let Ok(entries) = fs::read_dir(&p) {
+                let tem_subdirs = entries
+                    .filter_map(|e| e.ok())
+                    .any(|e| e.path().is_dir());
+                if tem_subdirs {
+                    return Some(p);
+                }
+            }
+        }
     }
 
     None

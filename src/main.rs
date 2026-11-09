@@ -52,7 +52,7 @@ enum CommandEnum {
         /// Caminho do projeto ou arquivo .pr
         #[arg(long = "project", alias = "projeto", value_name = "CAMINHO")]
         project: Option<PathBuf>,
-        /// Target de compilacao (bytecode|llvm-ir|cil-bytecode|console|universal)
+        /// Target de compilacao (bytecode|llvm-ir|dotnet|cil|console|universal)
         #[arg(long, value_name = "ALVO", default_value = "bytecode")]
         target: String,
         /// Caminho de saida (pasta build/ por padrao)

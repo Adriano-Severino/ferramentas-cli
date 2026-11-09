@@ -56,7 +56,7 @@ pub fn compilar_cmd(caminho: &Path, target: &str, saida: Option<&Path>) -> Resul
     let alvo_flag = match tnorm.as_str() {
         "bytecode" | "bc" => "--target=bytecode",
         "llvm" | "llvm-ir" => "--target=llvm-ir",
-        "cil-bytecode" => "--target=cil-bytecode",
+        "cil" | "dotnet" | "cil-bytecode" => "--target=dotnet",
         "console" => "--target=console",
         "universal" => "--target=universal",
         other => {
